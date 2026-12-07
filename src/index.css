@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* Cursor-tracking spotlight glow & 1.5px neon border for Services grid */
+.service-spotlight-card {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 1rem;
+  background-color: #1E293B;
+  overflow: hidden;
+  transition: background-color 250ms ease, transform 250ms ease;
+}
+
+.service-spotlight-card[data-expanded="true"] {
+  background-color: rgba(212, 255, 63, 0.55);
+}
+
+.service-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(212, 255, 63, 0.95),
+    rgba(212, 255, 63, 0.28) 42%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.services-spotlight-grid[data-active="true"] .service-spotlight-card::before {
+  opacity: 1;
+}
+
+.service-spotlight-inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  background-color: #12141A;
+  border-radius: calc(1rem - 1.5px);
+  overflow: hidden;
+}
+
+.service-spotlight-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(212, 255, 63, 0.11),
+    rgba(212, 255, 63, 0.03) 45%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.services-spotlight-grid[data-active="true"] .service-spotlight-inner::before {
+  opacity: 1;
+}
+
+/* Process Section Vertical Stacked Cards & Sticky Vertical Progress Track */
+.process-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 280ms ease,
+    background-color 280ms ease;
+}
+
+.process-grid[data-revealed="true"] .process-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.process-grid[data-revealed="true"] .process-card[data-active="true"] {
+  border-color: rgba(212, 255, 63, 0.72);
+  background-color: #131926;
+  box-shadow: 0 18px 40px -16px rgba(212, 255, 63, 0.16), 0 10px 24px -10px rgba(0, 0, 0, 0.55);
+}
+
+.process-grid[data-revealed="true"] .process-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 255, 63, 0.75);
+}
+
+.process-card-delay-0 { transition-delay: 0ms, 0ms, 0ms, 0ms, 0ms; }
+.process-card-delay-1 { transition-delay: 90ms, 90ms, 0ms, 0ms, 0ms; }
+.process-card-delay-2 { transition-delay: 180ms, 180ms, 0ms, 0ms, 0ms; }
+.process-card-delay-3 { transition-delay: 270ms, 270ms, 0ms, 0ms, 0ms; }
+
+.process-grid[data-revealed="true"] .process-card:hover,
+.process-grid[data-revealed="true"] .process-card[data-active="true"] {
+  transition-delay: 0ms;
+}
+
+.process-vertical-fill {
+  height: var(--process-progress, 0%);
+  transition: height 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+

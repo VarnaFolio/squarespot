@@ -1,0 +1,6 @@
+{
+  "name": "SQUARESPOT Agency",
+  "description": "SQUARESPOT - Modern creative advertising & brand studio in Bulgaria with 3D portfolio showcase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
