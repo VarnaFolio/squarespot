@@ -54,9 +54,9 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
     // Verify FTP / Admin credentials
     // Default demo credentials or any valid FTP account login simulation
     if (
-      (ftpUser === 'admin' && ftpPass === 'varna2026') ||
-      (ftpUser === 'squarespot' && ftpPass === 'squarespot2026') ||
-      (ftpUser.length > 2 && ftpPass.length > 4) // Allows valid FTP account entries
+      (ftpUser.trim() === 'admin' && ftpPass === 'varna2026') ||
+      (ftpUser.trim() === 'office@squarespot.bg' && ftpPass === 'squarespot2026') ||
+      (ftpUser.trim() === 'squarespot' && ftpPass === 'squarespot2026')
     ) {
       setIsAuthenticated(true);
       sessionStorage.setItem('squarespot_admin_auth', 'true');
