@@ -14,6 +14,7 @@ export interface Project {
   secondaryColor: string;
   tagline: string;
   imageUrl?: string; // По избор: URL или локален път към реална снимка (при празно "" се използва графичният постер)
+  galleryImages?: string[]; // Допълнителни снимки за галерията в детайлния казус
 }
 
 export const PROJECTS: Project[] = [

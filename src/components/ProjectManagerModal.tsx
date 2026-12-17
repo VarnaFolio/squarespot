@@ -30,7 +30,9 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
   const [activeTab, setActiveTab] = useState<'list' | 'form'>('list');
   const [editingId, setEditingId] = useState<string | null>(null);
 
-  const [formData, setFormData] = useState<Partial<Project> & { servicesStr?: string; metricsStr?: string }>({
+  const [formData, setFormData] = useState<
+    Partial<Project> & { servicesStr?: string; metricsStr?: string; galleryImagesStr?: string }
+  >({
     title: '',
     posterTitle: '',
     client: '',
@@ -45,14 +47,13 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
     secondaryColor: '#2563EB',
     tagline: 'НОВ ПРОЕКТ',
     imageUrl: '',
+    galleryImagesStr: '',
   });
 
   if (!isOpen) return null;
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Verify FTP / Admin credentials
-    // Default demo credentials or any valid FTP account login simulation
     if (
       (ftpUser.trim() === 'admin' && ftpPass === 'varna2026') ||
       (ftpUser.trim() === 'office@squarespot.bg' && ftpPass === 'squarespot2026') ||
@@ -90,6 +91,7 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
       secondaryColor: '#2563EB',
       tagline: 'НОВ ПРОЕКТ',
       imageUrl: '',
+      galleryImagesStr: '',
     });
     setActiveTab('form');
   };
@@ -100,6 +102,7 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
       ...proj,
       servicesStr: proj.services.join(', '),
       metricsStr: proj.metrics.join(', '),
+      galleryImagesStr: proj.galleryImages ? proj.galleryImages.join(', ') : '',
     });
     setActiveTab('form');
   };
@@ -125,6 +128,10 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
       .split(',')
       .map((m) => m.trim())
       .filter(Boolean);
+    const galleryImages = (formData.galleryImagesStr || '')
+      .split(',')
+      .map((g) => g.trim())
+      .filter(Boolean);
 
     const projectData: Project = {
       id: editingId || `project-${Date.now()}`,
@@ -142,6 +149,7 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
       secondaryColor: formData.secondaryColor || '#2563EB',
       tagline: formData.tagline || 'SQUARESPOT',
       imageUrl: formData.imageUrl || '',
+      galleryImages: galleryImages.length > 0 ? galleryImages : undefined,
     };
 
     if (editingId) {
@@ -499,10 +507,10 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
                     />
                   </div>
 
-                  {/* Image Upload / URL */}
+                  {/* Main Cover Photo */}
                   <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8] mb-2">
-                      Снимка на проекта (URL или качено изображение)
+                      Главна снимка / Корица (URL или качено изображение)
                     </label>
                     <div className="flex flex-col sm:flex-row gap-3">
                       <input
@@ -514,13 +522,13 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
                       />
                       <label className="cursor-pointer bg-[#151C28] border border-[#1E293B] hover:border-[#D4FF3F] text-[#F4F4F0] px-4 py-3 text-xs font-mono rounded flex items-center justify-center gap-2 transition-colors">
                         <Image className="w-4 h-4 text-[#D4FF3F]" />
-                        <span>Качи файл</span>
+                        <span>Качи корица</span>
                         <input type="file" accept="image/*" onChange={handleImageFileChange} className="hidden" />
                       </label>
                     </div>
                     {formData.imageUrl && (
                       <div className="mt-3 relative w-full h-36 rounded-lg border border-[#1E293B] overflow-hidden bg-[#0E0F12]">
-                        <img src={formData.imageUrl} alt="Preview" className="w-full h-full object-cover" />
+                        <img src={formData.imageUrl} alt="Cover Preview" className="w-full h-full object-cover" />
                         <button
                           type="button"
                           onClick={() => setFormData({ ...formData, imageUrl: '' })}
@@ -530,6 +538,23 @@ export const ProjectManagerModal: React.FC<ProjectManagerModalProps> = ({
                         </button>
                       </div>
                     )}
+                  </div>
+
+                  {/* Additional Gallery Images */}
+                  <div>
+                    <label className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8] mb-2">
+                      Допълнителни снимки за галерията (URL адреси, разделени със запетая)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={formData.galleryImagesStr || ''}
+                      onChange={(e) => setFormData({ ...formData, galleryImagesStr: e.target.value })}
+                      placeholder="https://image1.jpg, https://image2.jpg"
+                      className="w-full bg-[#0E0F12] border border-[#1E293B] focus:border-[#D4FF3F] text-[#F4F4F0] px-4 py-3 text-sm rounded outline-none resize-none"
+                    />
+                    <span className="text-[11px] font-mono text-[#94A3B8] mt-1 block">
+                      Тези снимки ще се показват в красива галерия в детайлния панел на проекта при клик.
+                    </span>
                   </div>
 
                   <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#1E293B]">

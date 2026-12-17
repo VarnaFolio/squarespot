@@ -102,6 +102,22 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             </div>
           )}
 
+          {/* Optional Gallery Images Grid */}
+          {project.galleryImages && project.galleryImages.length > 0 && (
+            <div className="mb-8">
+              <h4 className="text-xs font-mono uppercase tracking-widest text-[#D4FF3F] mb-4">
+                Галерия към проекта
+              </h4>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {project.galleryImages.map((gImg, idx) => (
+                  <div key={idx} className="rounded-lg overflow-hidden border border-[#1E293B] bg-[#151C28] h-28 group relative">
+                    <img src={gImg} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Summary */}
           <div className="bg-[#151C28]/60 border border-[#1E293B] p-6 rounded-xl mb-8">
             <h4 className="text-xs font-mono uppercase tracking-widest text-[#D4FF3F] mb-2">Резюме</h4>
