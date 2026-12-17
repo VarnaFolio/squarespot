@@ -32,7 +32,7 @@ export const Process: React.FC = () => {
       const steps = stepRefs.current;
       if (!steps[0]) return;
 
-      const anchorY = window.innerHeight * 0.45;
+      const anchorY = window.innerHeight * 0.5;
       let closestIdx = 0;
       let minDist = Infinity;
 
@@ -56,8 +56,8 @@ export const Process: React.FC = () => {
       if (firstEl && lastEl) {
         const firstRect = firstEl.getBoundingClientRect();
         const lastRect = lastEl.getBoundingClientRect();
-        const startY = firstRect.top + firstRect.height * 0.35;
-        const endY = lastRect.top + lastRect.height * 0.65;
+        const startY = firstRect.top + firstRect.height * 0.5;
+        const endY = lastRect.top + lastRect.height * 0.5;
         const span = Math.max(1, endY - startY);
         const progress = Math.max(0, Math.min(1, (anchorY - startY) / span));
         const pct = `${Math.round(progress * 100)}%`;
@@ -102,12 +102,12 @@ export const Process: React.FC = () => {
     <section
       id="process"
       ref={sectionRef}
-      className="py-24 bg-[#111622] border-t border-[#1E293B]/60 relative"
+      className="py-28 lg:py-32 bg-[#111622] border-t border-[#1E293B]/60 relative"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <div className="max-w-[1180px] mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Sticky Column: Header + Sticky Vertical Progress Line */}
-          <div className="lg:col-span-5 lg:sticky lg:top-[120px]">
+          <div className="lg:col-span-5 lg:sticky lg:top-[140px]">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#151C28] border border-[#1E293B] rounded-full text-xs font-mono text-[#D4FF3F] uppercase mb-4">
               Нашият работен процес
             </div>
@@ -199,7 +199,7 @@ export const Process: React.FC = () => {
 
             <div
               data-revealed={revealed ? 'true' : 'false'}
-              className="process-grid flex flex-col gap-6"
+              className="process-grid flex flex-col gap-8 lg:gap-10"
             >
               {PROCESS_STEPS.map((step, idx) => {
                 const isActive = idx === activeStep;
@@ -210,7 +210,7 @@ export const Process: React.FC = () => {
                       stepRefs.current[idx] = el;
                     }}
                     data-active={isActive ? 'true' : 'false'}
-                    className={`process-card process-card-delay-${idx} relative bg-[#0E0F12] border border-[#1E293B] p-6 sm:p-8 rounded-2xl group shadow-xl`}
+                    className={`process-card process-card-delay-${idx} relative bg-[#0E0F12] border border-[#1E293B] p-7 sm:p-9 min-h-[220px] flex flex-col justify-center rounded-2xl group shadow-xl`}
                   >
                     {/* Mobile Track Node */}
                     <span

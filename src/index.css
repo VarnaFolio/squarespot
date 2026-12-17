@@ -78,25 +78,30 @@
 }
 
 .process-grid[data-revealed="true"] .process-card {
-  opacity: 1;
+  opacity: 0.55;
   transform: translateY(0);
 }
 
 .process-grid[data-revealed="true"] .process-card[data-active="true"] {
-  border-color: rgba(212, 255, 63, 0.72);
+  opacity: 1;
+  border-color: rgba(212, 255, 63, 0.85);
   background-color: #131926;
-  box-shadow: 0 18px 40px -16px rgba(212, 255, 63, 0.16), 0 10px 24px -10px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(212, 255, 63, 0.25),
+    0 20px 44px -16px rgba(212, 255, 63, 0.2),
+    0 12px 28px -10px rgba(0, 0, 0, 0.6);
 }
 
 .process-grid[data-revealed="true"] .process-card:hover {
+  opacity: 1;
   transform: translateY(-4px);
   border-color: rgba(212, 255, 63, 0.75);
 }
 
-.process-card-delay-0 { transition-delay: 0ms, 0ms, 0ms, 0ms, 0ms; }
-.process-card-delay-1 { transition-delay: 90ms, 90ms, 0ms, 0ms, 0ms; }
-.process-card-delay-2 { transition-delay: 180ms, 180ms, 0ms, 0ms, 0ms; }
-.process-card-delay-3 { transition-delay: 270ms, 270ms, 0ms, 0ms, 0ms; }
+.process-card-delay-0 { transition-delay: 0ms; }
+.process-card-delay-1 { transition-delay: 0ms, 90ms, 0ms, 0ms, 0ms; }
+.process-card-delay-2 { transition-delay: 0ms, 180ms, 0ms, 0ms, 0ms; }
+.process-card-delay-3 { transition-delay: 0ms, 270ms, 0ms, 0ms, 0ms; }
 
 .process-grid[data-revealed="true"] .process-card:hover,
 .process-grid[data-revealed="true"] .process-card[data-active="true"] {

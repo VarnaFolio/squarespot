@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Sparkles, CheckCircle2, Mail, MapPin, Phone, Clock } from 'lucide-react';
+import { Sparkles, CheckCircle2, Mail, MapPin, Phone, Clock, ChevronDown } from 'lucide-react';
 
 interface ContactSectionProps {
   initialService?: string;
@@ -14,7 +14,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     name: '',
     email: '',
     projectType: initialService || 'Брандиране на автомобили',
-    budget: '5,000 лв - 15,000 лв',
+    budget: 'Очаквам оферта по проект',
     message: initialProjectTitle ? `Интересувам се от проект, подобен на "${initialProjectTitle}".` : '',
   });
 
@@ -52,8 +52,27 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
         {/* Left Column: Info */}
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#151C28] border border-[#1E293B] rounded-full text-xs font-mono text-[#D4FF3F] uppercase mb-4">
-            Свържи се с нас във Варна
+          <div className="flex items-center gap-5 mb-8">
+            <div
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-[16px] bg-[#151821] border border-[#D4FF3F]/35 p-3.5 flex items-center justify-center relative shrink-0 shadow-xl"
+              aria-hidden="true"
+            >
+              <div className="absolute inset-0 bg-[#D4FF3F]/5 rounded-[16px] pointer-events-none" />
+              <div className="relative w-full h-full border border-[#1E293B] bg-[#0E0F12] rounded-xl flex flex-col items-center justify-center">
+                <div className="w-3.5 h-3.5 bg-[#D4FF3F] mb-1.5" />
+                <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-[#F4F4F0]">
+                  SQ.BG
+                </span>
+              </div>
+            </div>
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#151C28] border border-[#1E293B] rounded-full text-xs font-mono text-[#D4FF3F] uppercase mb-2">
+                Свържи се с нас във Варна
+              </div>
+              <span className="text-xs font-mono tracking-widest text-[#94A3B8] uppercase block">
+                Студио SQUARESPOT
+              </span>
+            </div>
           </div>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#F4F4F0] tracking-tight mb-6 leading-tight">
             ДА ВИЗУАЛИЗИРАМЕ И <br />
@@ -82,7 +101,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </div>
               <div>
                 <span className="text-xs font-mono text-[#94A3B8] uppercase block">Адрес на студиото</span>
-                <span className="text-base font-bold text-[#F4F4F0]">бул. „Сливница“ 183, Варна 9000</span>
+                <span className="text-base font-bold text-[#F4F4F0]">бул. „8-ми приморски полк“ 313, Варна 9000</span>
               </div>
             </div>
 
@@ -163,37 +182,44 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-[1.45fr_1fr] gap-4">
                 <div>
                   <label className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8] mb-2">
                     Тип услуга
                   </label>
-                  <select
-                    value={formData.projectType}
-                    onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full bg-[#0E0F12] border border-[#1E293B] focus:border-[#D4FF3F] text-[#F4F4F0] px-4 py-3.5 text-sm rounded-none outline-none transition-colors"
-                  >
-                    <option value="Брандиране на автомобили">Брандиране на автомобили</option>
-                    <option value="Външна и светеща реклама">Външна и светеща реклама</option>
-                    <option value="Широкоформатен печат">Широкоформатен печат</option>
-                    <option value="Графичен дизайн и брандинг">Графичен дизайн и брандинг</option>
-                  </select>
+                  <div className="relative">
+                    <select
+                      value={formData.projectType}
+                      onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
+                      className="w-full appearance-none bg-[#0E0F12] border border-[#1E293B] focus:border-[#D4FF3F] text-[#F4F4F0] pl-4 pr-10 py-3.5 text-sm rounded-none outline-none transition-colors cursor-pointer"
+                    >
+                      <option value="Брандиране на автомобили">Брандиране на автомобили</option>
+                      <option value="Външна и светеща реклама">Външна и светеща реклама</option>
+                      <option value="Широкоформатен печат">Широкоформатен печат</option>
+                      <option value="Графичен дизайн и брандинг">Графичен дизайн и брандинг</option>
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-[#94A3B8] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                  </div>
                 </div>
 
                 <div>
                   <label className="block text-xs font-mono uppercase tracking-wider text-[#94A3B8] mb-2">
                     Ориентировъчен бюджет
                   </label>
-                  <select
-                    value={formData.budget}
-                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full bg-[#0E0F12] border border-[#1E293B] focus:border-[#D4FF3F] text-[#F4F4F0] px-4 py-3.5 text-sm rounded-none outline-none transition-colors"
-                  >
-                    <option value="2,000 лв - 5,000 лв">2,000 лв - 5,000 лв</option>
-                    <option value="5,000 лв - 15,000 лв">5,000 лв - 15,000 лв</option>
-                    <option value="15,000 лв - 30,000 лв">15,000 лв - 30,000 лв</option>
-                    <option value="30,000 лв+">30,000 лв+</option>
-                  </select>
+                  <div className="relative">
+                    <select
+                      value={formData.budget}
+                      onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                      className="w-full appearance-none bg-[#0E0F12] border border-[#1E293B] focus:border-[#D4FF3F] text-[#F4F4F0] pl-4 pr-10 py-3.5 text-sm rounded-none outline-none transition-colors cursor-pointer"
+                    >
+                      <option value="Очаквам оферта по проект">Очаквам оферта по проект</option>
+                      <option value="До 500 €">До 500 €</option>
+                      <option value="500 € – 1 500 €">500 € – 1 500 €</option>
+                      <option value="1 500 € – 4 000 €">1 500 € – 4 000 €</option>
+                      <option value="Над 4 000 €">Над 4 000 €</option>
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-[#94A3B8] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                  </div>
                 </div>
               </div>
 

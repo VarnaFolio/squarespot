@@ -8,8 +8,13 @@ export const Footer: React.FC = () => {
         {/* Col 1 */}
         <div className="md:col-span-2">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-8 border-2 border-[#D4FF3F] bg-[#D4FF3F]/10 flex items-center justify-center">
-              <div className="w-2.5 h-2.5 bg-[#D4FF3F]" />
+            <div className="w-12 h-12 flex items-center justify-center">
+              <img
+                src="/assets/aistudio/769313183_2482948432201670_1975526269516192972_n_1c45c51c.webp"
+                alt="Squarespot Logo"
+                className="w-full h-full object-contain"
+                style={{ mixBlendMode: 'screen' }}
+              />
             </div>
             <span className="font-black text-xl tracking-wider text-[#F4F4F0]">
               SQUARESPOT<span className="text-[#D4FF3F]">.</span>

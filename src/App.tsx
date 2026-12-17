@@ -1,25 +1,60 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Portfolio3D } from './components/Portfolio3D';
 import { PortfolioList } from './components/PortfolioList';
 import { CaseStudyModal } from './components/CaseStudyModal';
+import { ProjectManagerModal } from './components/ProjectManagerModal';
 import { Services } from './components/Services';
 import { Process } from './components/Process';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { PROJECTS, Project } from './data/projects';
-import { Box, List, Sparkles, Filter } from 'lucide-react';
+import { Box, List, Sparkles, FolderPlus } from 'lucide-react';
 
 export default function App() {
+  const [projects, setProjects] = useState<Project[]>(() => {
+    try {
+      const saved = localStorage.getItem('squarespot_projects_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // ignore
+    }
+    return PROJECTS;
+  });
+
   const [selectedCategory, setSelectedCategory] = useState<string>('Всички');
   const [viewMode, setViewMode] = useState<'3d' | 'list'>('3d');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [isManagerOpen, setIsManagerOpen] = useState(false);
   const [briefService, setBriefService] = useState<string | undefined>(undefined);
   const [briefProjectTitle, setBriefProjectTitle] = useState<string | undefined>(undefined);
   const [activeSection, setActiveSection] = useState<string>('portfolio');
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('squarespot_projects_v1', JSON.stringify(projects));
+    } catch {
+      // ignore
+    }
+  }, [projects]);
+
   const categories = ['Всички', 'Автобрандиране', 'Светеща реклама', 'Витрини & Интериор', 'Брандинг & Печат'];
+
+  const handleAddProject = (newProj: Project) => {
+    setProjects((prev) => [newProj, ...prev]);
+  };
+
+  const handleUpdateProject = (updatedProj: Project) => {
+    setProjects((prev) => prev.map((p) => (p.id === updatedProj.id ? updatedProj : p)));
+  };
+
+  const handleDeleteProject = (id: string) => {
+    setProjects((prev) => prev.filter((p) => p.id !== id));
+  };
 
   const handleOpenBrief = (service?: string) => {
     setBriefService(service);
@@ -71,30 +106,41 @@ export default function App() {
               </p>
             </div>
 
-            {/* View Mode Toggle (3D Stage vs List) */}
-            <div className="flex items-center gap-2 bg-[#151C28] border border-[#1E293B] p-1.5 rounded-xl">
+            {/* View Mode Toggle & Internal Project Manager Button */}
+            <div className="flex flex-wrap items-center gap-3">
               <button
-                onClick={() => setViewMode('3d')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono transition-all ${
-                  viewMode === '3d'
-                    ? 'bg-[#D4FF3F] text-[#0E0F12] font-bold shadow-lg'
-                    : 'text-[#94A3B8] hover:text-[#F4F4F0]'
-                }`}
+                onClick={() => setIsManagerOpen(true)}
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#151C28] border border-[#D4FF3F]/30 hover:border-[#D4FF3F] text-[#D4FF3F] text-xs font-mono font-bold transition-all shadow-lg group"
+                title="Вътрешна система за качване и управление на проекти"
               >
-                <Box className="w-4 h-4" />
-                <span>3D Сцена</span>
+                <FolderPlus className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                <span>+ Качи проект</span>
               </button>
-              <button
-                onClick={() => setViewMode('list')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono transition-all ${
-                  viewMode === 'list'
-                    ? 'bg-[#D4FF3F] text-[#0E0F12] font-bold shadow-lg'
-                    : 'text-[#94A3B8] hover:text-[#F4F4F0]'
-                }`}
-              >
-                <List className="w-4 h-4" />
-                <span>Списък / Казуси</span>
-              </button>
+
+              <div className="flex items-center gap-2 bg-[#151C28] border border-[#1E293B] p-1.5 rounded-xl">
+                <button
+                  onClick={() => setViewMode('3d')}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono transition-all ${
+                    viewMode === '3d'
+                      ? 'bg-[#D4FF3F] text-[#0E0F12] font-bold shadow-lg'
+                      : 'text-[#94A3B8] hover:text-[#F4F4F0]'
+                  }`}
+                >
+                  <Box className="w-4 h-4" />
+                  <span>3D Сцена</span>
+                </button>
+                <button
+                  onClick={() => setViewMode('list')}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono transition-all ${
+                    viewMode === 'list'
+                      ? 'bg-[#D4FF3F] text-[#0E0F12] font-bold shadow-lg'
+                      : 'text-[#94A3B8] hover:text-[#F4F4F0]'
+                  }`}
+                >
+                  <List className="w-4 h-4" />
+                  <span>Списък / Казуси</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -118,13 +164,13 @@ export default function App() {
           {/* Portfolio Content: 3D Stage or List */}
           {viewMode === '3d' ? (
             <Portfolio3D
-              projects={PROJECTS}
+              projects={projects}
               selectedCategory={selectedCategory}
               onSelectProject={(proj) => setSelectedProject(proj)}
             />
           ) : (
             <PortfolioList
-              projects={PROJECTS}
+              projects={projects}
               selectedCategory={selectedCategory}
               onSelectProject={(proj) => setSelectedProject(proj)}
             />
@@ -185,7 +231,7 @@ export default function App() {
               </div>
               <div>
                 <span className="block font-bold text-[#F4F4F0]">Екипът на Squarespot</span>
-                <span className="text-xs text-[#94A3B8] font-mono">бул. „Сливница“ 183, Варна</span>
+                <span className="text-xs text-[#94A3B8] font-mono">бул. „8-ми приморски полк“ 313, Варна</span>
               </div>
             </div>
           </div>
@@ -206,6 +252,16 @@ export default function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
         onRequestSimilarProject={handleRequestSimilarProject}
+      />
+
+      {/* Internal Project Manager Modal */}
+      <ProjectManagerModal
+        isOpen={isManagerOpen}
+        onClose={() => setIsManagerOpen(false)}
+        projects={projects}
+        onAddProject={handleAddProject}
+        onUpdateProject={handleUpdateProject}
+        onDeleteProject={handleDeleteProject}
       />
     </div>
   );

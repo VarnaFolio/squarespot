@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Menu, X, Sparkles } from 'lucide-react';
 
 interface NavbarProps {
   onOpenBrief: (service?: string) => void;
@@ -44,8 +44,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrief, activeSection }) =>
           }}
           className="flex items-center gap-3 group"
         >
-          <div className="w-9 h-9 border-2 border-[#D4FF3F] bg-[#D4FF3F]/10 flex items-center justify-center transition-transform duration-300 group-hover:rotate-90 group-hover:bg-[#D4FF3F]">
-            <div className="w-3 h-3 bg-[#D4FF3F] group-hover:bg-[#0E0F12] transition-colors" />
+          <div className="w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <img
+              src="/assets/aistudio/769313183_2482948432201670_1975526269516192972_n_1c45c51c.webp"
+              alt="Squarespot Logo"
+              className="w-full h-full object-contain"
+              style={{ mixBlendMode: 'screen' }}
+            />
           </div>
           <div className="flex flex-col">
             <span className="font-black text-xl tracking-wider text-[#F4F4F0] flex items-center gap-1">
@@ -58,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrief, activeSection }) =>
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-8 bg-[#151C28]/60 border border-[#1E293B] px-6 py-2 rounded-full">
+        <nav className="hidden lg:flex items-center gap-8">
           <button
             onClick={() => scrollToSection('portfolio')}
             className={`text-sm tracking-wide transition-colors hover:text-[#D4FF3F] ${
@@ -100,26 +105,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrief, activeSection }) =>
             Контакти
           </button>
         </nav>
-
-        {/* Right CTA */}
-        <div className="hidden md:flex items-center gap-4">
-          <a
-            href="https://squarespot.bg"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-mono text-[#94A3B8] hover:text-[#F4F4F0] transition-colors flex items-center gap-1"
-          >
-            squarespot.bg <ArrowUpRight className="w-3.5 h-3.5 text-[#D4FF3F]" />
-          </a>
-          <button
-            onClick={() => onOpenBrief()}
-            className="relative group overflow-hidden bg-[#D4FF3F] text-[#0E0F12] font-bold px-6 py-2.5 rounded-none text-sm transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2 shadow-lg shadow-[#D4FF3F]/10"
-          >
-            <Sparkles className="w-4 h-4 text-[#0E0F12]" />
-            <span>Започни проект</span>
-            <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-          </button>
-        </div>
 
         {/* Mobile Hamburger Button */}
         <button
