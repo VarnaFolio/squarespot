@@ -324,7 +324,9 @@ function createPosterTexture(
 
   if (imageUrl) {
     const img = new Image();
-    img.crossOrigin = 'anonymous';
+    if (!imageUrl.startsWith('data:')) {
+      img.crossOrigin = 'anonymous';
+    }
     img.onload = () => {
       if (cancelled || img.naturalWidth === 0 || img.naturalHeight === 0) return;
 
